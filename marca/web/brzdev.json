@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "color": {
+    "durazno": "#FFD9BF",
+    "arena": "#FFF2E9",
+    "blanco": "#FFFFFF",
+    "sol": "#FF9E73",
+    "roca": "#E0855F",
+    "lima": "#D8F24E",
+    "ola": "#148389",
+    "teal": "#0A5C61",
+    "marino": "#0A1A38",
+    "gris": "#4A5670",
+    "error": "#B3261E"
+  },
+  "letra": {
+    "familia": "Onest",
+    "tamanos_px": {
+      "portada": {
+        "celular": 42,
+        "computador": 72
+      },
+      "titulo": {
+        "celular": 34,
+        "computador": 48
+      },
+      "subtitulo": {
+        "celular": 24,
+        "computador": 28
+      },
+      "bajada": {
+        "celular": 19,
+        "computador": 22
+      },
+      "texto": {
+        "celular": 17,
+        "computador": 18
+      },
+      "boton": {
+        "celular": 17,
+        "computador": 17
+      },
+      "chico": {
+        "celular": 15,
+        "computador": 15
+      }
+    }
+  },
+  "espacio_px": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    72,
+    112
+  ],
+  "esquina_px": {
+    "tarjeta": 24,
+    "campo": 14,
+    "boton": "redondo"
+  },
+  "ancho_maximo_px": 1200,
+  "margen_celular_px": 20,
+  "alto_minimo_toque_px": 48
+}

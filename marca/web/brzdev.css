@@ -1,0 +1,88 @@
+/* brzdev: colores, letra y medidas. Manual de marca 1.0 */
+@font-face {
+  font-family: "Onest";
+  src: url("./fonts/Onest-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --durazno: #FFD9BF;
+  --arena: #FFF2E9;
+  --blanco: #FFFFFF;
+  --sol: #FF9E73;
+  --roca: #E0855F;
+  --lima: #D8F24E;
+  --ola: #148389;
+  --teal: #0A5C61;
+  --marino: #0A1A38;
+  --gris: #4A5670;
+  --error: #B3261E;
+
+  --letra: "Onest", system-ui, sans-serif;
+  --t-portada: clamp(2.625rem, 1.821rem + 3.571vw, 4.5rem);
+  --t-titulo: clamp(2.125rem, 1.750rem + 1.667vw, 3rem);
+  --t-subtitulo: clamp(1.5rem, 1.393rem + 0.476vw, 1.75rem);
+  --t-bajada: clamp(1.1875rem, 1.107rem + 0.357vw, 1.375rem);
+  --t-texto: clamp(1.0625rem, 1.036rem + 0.119vw, 1.125rem);
+  --t-boton: 1.0625rem;
+  --t-chico: 0.9375rem;
+
+  --e-1: 8px;
+  --e-2: 16px;
+  --e-3: 24px;
+  --e-4: 32px;
+  --e-5: 48px;
+  --e-6: 72px;
+  --e-7: 112px;
+
+  --r-tarjeta: 24px;
+  --r-campo: 14px;
+  --r-boton: 999px;
+  --ancho: 1200px;
+  --margen: 20px;
+  --toque: 48px;
+
+  /* Zona clara: valores por defecto */
+  --fondo: var(--blanco);
+  --tinta: var(--marino);
+  --boton-fondo: var(--marino);
+  --boton-tinta: var(--blanco);
+  --boton-hover: var(--teal);
+  --foco: var(--teal);
+}
+
+/* Zonas: cambian el botón y el foco según el fondo */
+.zona-cielo { --fondo: var(--durazno); }
+.zona-arena { --fondo: var(--arena); }
+.zona-mar,
+.zona-noche {
+  --tinta: var(--blanco);
+  --boton-fondo: var(--lima);
+  --boton-tinta: var(--marino);
+  --boton-hover: var(--blanco);
+  --foco: var(--lima);
+}
+.zona-mar { --fondo: var(--teal); }
+.zona-noche { --fondo: var(--marino); }
+[class*="zona-"] { background: var(--fondo); color: var(--tinta); }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--r-boton);
+  background: var(--boton-fondo);
+  color: var(--boton-tinta);
+  font: 700 var(--t-boton)/1 var(--letra);
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover { background: var(--boton-hover); }
+.boton--borde { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 2px currentColor; }
+.boton--borde:hover { background: var(--boton-fondo); color: var(--boton-tinta); }
+.boton:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.boton:disabled { background: #D5DAE3; color: var(--gris); cursor: default; }
