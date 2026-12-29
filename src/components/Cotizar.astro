@@ -83,7 +83,6 @@ const boton = whatsapp ? 'Enviar por WhatsApp' : correo ? 'Enviar por correo' : 
   .tipos input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 3px; }
   .campo input, .campo textarea { display: block; width: 100%; min-height: 52px; padding: 13px 16px; border: 2px solid var(--marino); border-radius: var(--r-campo); background: var(--blanco); color: inherit; font: inherit; }
   .campo textarea { resize: vertical; }
-  .campo :is(input, textarea) { scroll-margin-top: 320px; }
   .campo ::placeholder { color: var(--gris); opacity: 1; }
   .campo :is(input, textarea):focus-visible { outline: 3px solid var(--foco); outline-offset: 0; border-radius: var(--r-campo); }
   .campo [aria-invalid='true'] { border-color: var(--error); }
@@ -141,7 +140,8 @@ const boton = whatsapp ? 'Enviar por WhatsApp' : correo ? 'Enviar por correo' : 
     e.preventDefault();
     const malos = campos.filter((c) => !revisar(c));
     if (malos.length) {
-      malos[0].focus();
+      malos[0].focus({ preventScroll: true });
+      malos[0].closest('.campo')!.scrollIntoView({ block: 'center' });
       cara('sorpresa');
       aviso.textContent = '';
       return;
