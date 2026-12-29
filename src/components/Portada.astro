@@ -1,0 +1,57 @@
+---
+import nutria from '../assets/nutria.svg';
+import espuma from '../assets/espuma.svg';
+import roca from '../assets/roca.svg';
+---
+
+<section class="portada zona-cielo">
+  <div class="caja texto">
+    <h1>Tu web a flote, <br />sin que te mojes.</h1>
+    <p class="bajada">
+      Diseño y desarrollo páginas, tiendas y apps web para tu negocio. Me cuentas qué necesitas y yo me ocupo de la
+      parte técnica.
+    </p>
+    <a class="boton" href="#cotizar">Cotiza tu proyecto</a>
+  </div>
+
+  <div class="paisaje" aria-hidden="true">
+    <img class="roca" src={roca.src} alt="" />
+    <div class="sol"></div>
+    <div class="ola ola--clara"></div>
+    <div class="nutria"><img src={nutria.src} alt="" width="760" height="340" /></div>
+    <div class="ola ola--teal"></div>
+    <img class="espuma" src={espuma.src} alt="" />
+    <div class="ola ola--noche"></div>
+  </div>
+</section>
+
+<style>
+  .portada {
+    --u: min(0.071vw + 0.05px, 1.18px);
+    --borde: max(0px, (100vw - 1440px) / 2);
+    position: relative; overflow: hidden;
+    min-height: min(calc(100svh - 80px), 860px);
+    padding: clamp(40px, 7vh, 88px) 0 calc(var(--u) * 190 + 40px);
+  }
+  .texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-3); }
+  .bajada { max-width: 25em; }
+  .paisaje { position: absolute; inset: 0; pointer-events: none; }
+  .paisaje > * { position: absolute; max-width: none; }
+  .sol {
+    right: calc(var(--borde) + var(--u) * 60); bottom: calc(var(--u) * 140);
+    width: calc(var(--u) * 460); aspect-ratio: 1; border-radius: 50%; background: var(--sol);
+  }
+  .roca { right: 0; bottom: 0; width: calc(var(--u) * 200 + var(--borde)); height: calc(var(--u) * 300); object-fit: cover; object-position: left top; }
+  .nutria, .espuma { right: var(--borde); width: calc(var(--u) * 760); }
+  .nutria { bottom: calc(var(--u) * 120); transform-origin: 50% 80%; animation: flota 3.6s ease-in-out infinite alternate; }
+  .nutria img { width: 100%; height: auto; }
+  .espuma { bottom: calc(var(--u) * 120); animation: flota 3.6s ease-in-out infinite alternate; }
+  .ola--clara { --alto: 208; --vuelta: 34s; }
+  .ola--teal { --alto: 180; --vuelta: 26s; }
+  .ola--noche { --alto: 92; --vuelta: 44s; }
+
+  @media (max-width: 860px) {
+    .portada { --u: min(0.137vw, 0.9px); min-height: 0; padding: 28px 0 calc(var(--u) * 500); }
+    .texto h1 br { display: none; }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import logo from '../../marca/logo/svg/brzdev-horizontal-color.svg';
+---
+
+<header class="menu zona-cielo">
+  <div class="caja fila">
+    <a class="logo" href="/" aria-label="brzdev, inicio"><img src={logo.src} alt="" width="160" height="36" /></a>
+    <nav aria-label="Principal">
+      <a href="/#servicios">Servicios</a>
+      <a href="/#como-trabajo">Cómo trabajo</a>
+      <a href="/#preguntas">Preguntas</a>
+    </nav>
+    <a class="boton" href="/#cotizar">Cotizar</a>
+  </div>
+</header>
+
+<style>
+  .menu { position: sticky; top: 0; z-index: 10; }
+  .fila { display: flex; align-items: center; gap: var(--e-4); min-height: 80px; }
+  .logo { margin-right: auto; padding-block: 8px; }
+  .logo img { width: auto; height: 38px; }
+  nav { display: flex; gap: var(--e-4); font-weight: 600; font-size: var(--t-boton); }
+  nav a { padding-block: 12px; text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .boton { min-height: 48px; }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .fila { min-height: 68px; }
+    .logo img { height: 32px; }
+  }
+</style>

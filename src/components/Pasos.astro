@@ -1,0 +1,81 @@
+---
+import nada from '../assets/nada.svg';
+const pasos = [
+  ['Idea', 'Me cuentas qué haces y qué quieres lograr. Te respondo con una propuesta por escrito.'],
+  ['Diseño', 'Ves cómo va a quedar antes de que programe nada. Opinas y lo ajustamos.'],
+  ['Código', 'La construyo y la revisamos juntos, en computador y en celular.'],
+  ['Publicación', 'Sale a internet con tu dominio y te explico cómo usarla.'],
+];
+---
+
+<section id="como-trabajo" class="pasos" data-pasos>
+  <div class="caja cabeza"><h2>De la idea a internet en cuatro pasos</h2></div>
+
+  <div class="mar" aria-hidden="true">
+    <div class="ola ola--clara"></div>
+    <div class="caja carril">
+      {pasos.map((_, i) => <span class="boya" style={`--i:${i}`} />)}
+      <div class="nadador"><img src={nada.src} alt="" width="120" height="98" /></div>
+    </div>
+    <div class="ola ola--teal"></div>
+  </div>
+
+  <div class="zona-mar fondo">
+    <ol class="caja">
+      {pasos.map(([nombre, texto]) => <li><h3>{nombre}</h3><p>{texto}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pasos { --avance: 0.5; --u: 0.8px; }
+  .cabeza { padding-top: clamp(48px, 6vw, 72px); }
+  .mar { position: relative; height: 190px; overflow: hidden; }
+  .ola--clara { --alto: 70; --vuelta: 24s; }
+  .ola--teal { --alto: 46; --vuelta: 18s; }
+  .carril { position: relative; height: 100%; }
+  .nadador {
+    position: absolute; bottom: 28px; left: calc((100% - 120px) * var(--avance));
+    width: 120px; transition: left 0.25s linear;
+  }
+  .nadador img { width: 100%; height: auto; animation: flota 2.4s ease-in-out infinite alternate; }
+  .boya {
+    position: absolute; bottom: 34px; left: calc((100% + 32px) / 4 * var(--i) + 8px);
+    width: 26px; height: 46px; border-radius: 13px 13px 8px 8px;
+    background: linear-gradient(var(--sol) 0 40%, var(--blanco) 40% 58%, var(--sol) 58%);
+  }
+  .fondo { padding: 12px 0 clamp(72px, 8vw, 104px); margin-top: -1px; }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-4); }
+  li { display: grid; gap: 8px; align-content: start; }
+  @media (max-width: 900px) {
+    .mar { height: 150px; }
+    .nadador, .nadador img { width: 96px; }
+    .nadador { left: calc((100% - 96px) * var(--avance)); }
+    .boya { left: calc(100% / 4 * var(--i) + 4px); }
+    ol { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
+</style>
+
+<script>
+  // El chungungo nada a medida que la sección cruza la pantalla.
+  const seccion = document.querySelector<HTMLElement>('[data-pasos]');
+  if (seccion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let pendiente = false;
+    const mover = () => {
+      pendiente = false;
+      const { top } = seccion.getBoundingClientRect();
+      const alto = innerHeight;
+      const avance = (alto * 0.75 - top) / (alto * 0.85);
+      seccion.style.setProperty('--avance', String(Math.min(1, Math.max(0, avance))));
+    };
+    const pedir = () => {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(mover);
+      }
+    };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    mover();
+  }
+</script>

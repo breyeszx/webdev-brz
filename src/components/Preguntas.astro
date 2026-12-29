@@ -1,0 +1,45 @@
+---
+const preguntas = [
+  ['¿Cuánto cuesta?', 'Depende de lo que necesites: no es lo mismo una página simple que una app con reservas. Me cuentas tu idea y te mando una propuesta con el valor antes de empezar.'],
+  ['¿Cuánto se demora?', 'También depende del proyecto y de qué tan listos estén tus textos y fotos. El plazo va escrito en la propuesta.'],
+  ['¿Puedo partir con una página y después vender en línea?', 'Sí. Cuéntamelo desde el principio y la armo pensando en ese paso.'],
+  ['¿Necesito tener dominio?', 'No para partir. Si ya tienes uno, lo usamos. Si no, te ayudo a elegirlo y a dejarlo a tu nombre.'],
+  ['No sé nada de tecnología, ¿importa?', 'No. Tú conoces tu negocio y yo te explico el resto en simple.'],
+];
+---
+
+<section id="preguntas" class="zona-arena">
+  <div class="caja dos">
+    <div class="quien">
+      <h2>Hablas con quien hace el trabajo</h2>
+      <p class="bajada">
+        Soy Braulio Reyes. Diseño, programo y publico cada proyecto, así que lo que me cuentas al principio no se
+        pierde en el camino.
+      </p>
+    </div>
+    <div class="lista">
+      {
+        preguntas.map(([p, r]) => (
+          <details>
+            <summary>{p}</summary>
+            <p>{r}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .dos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 104px); padding-block: clamp(72px, 9vw, 112px); }
+  .quien { display: grid; gap: var(--e-3); align-content: start; }
+  details { border-top: 2px solid var(--durazno); }
+  details:last-child { border-bottom: 2px solid var(--durazno); }
+  summary { display: flex; justify-content: space-between; gap: var(--e-3); align-items: center; min-height: 64px; padding-block: 16px; font-weight: 700; font-size: var(--t-bajada); line-height: 1.25; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; flex: none; width: 12px; height: 12px; margin-right: 6px; border: solid var(--teal); border-width: 0 3px 3px 0; transform: translateY(-3px) rotate(45deg); transition: transform 0.2s; }
+  details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  summary:hover { color: var(--teal); }
+  details p { padding-bottom: 24px; max-width: 34em; }
+  @media (max-width: 900px) { .dos { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,30 @@
+---
+import nombre from '../../marca/logo/svg/brzdev-nombre-blanco.svg';
+import { contacto } from '../config';
+const { whatsapp, correo } = contacto;
+---
+
+<footer class="zona-noche">
+  <div class="caja pie">
+    <div>
+      <img src={nombre.src} alt="brzdev" width="118" height="29" />
+      <p>Páginas y apps web, por Braulio Reyes.</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <a href="/#servicios">Servicios</a>
+      <a href="/#como-trabajo">Cómo trabajo</a>
+      <a href="/#preguntas">Preguntas</a>
+      <a href="/#cotizar">Cotizar</a>
+      {whatsapp && <a href={`https://wa.me/${whatsapp}`}>WhatsApp</a>}
+      {correo && <a href={`mailto:${correo}`}>{correo}</a>}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--e-4); padding-block: var(--e-3) var(--e-5); }
+  .pie div { display: grid; gap: 12px; }
+  nav { display: flex; flex-wrap: wrap; column-gap: var(--e-3); }
+  nav a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; }
+  nav a:hover { color: var(--lima); text-decoration: underline; text-underline-offset: 5px; }
+</style>

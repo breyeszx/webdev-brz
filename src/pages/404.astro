@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Menu from '../components/Menu.astro';
+import sorpresa from '../assets/sorpresa.svg';
+---
+
+<Base titulo="Página no encontrada · brzdev" indexar={false}>
+  <Menu />
+  <main id="contenido" class="zona-cielo">
+    <div class="caja">
+      <h1>Aquí no hay nada, solo mar</h1>
+      <p class="bajada">La página que buscas no existe o cambió de lugar.</p>
+      <a class="boton" href="/">Volver al inicio</a>
+    </div>
+    <div class="mar" aria-hidden="true">
+      <div class="ola ola--clara"></div>
+      <img src={sorpresa.src} alt="" width="280" height="175" />
+      <div class="ola ola--teal"></div>
+      <div class="ola ola--noche"></div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  main { --u: 1px; position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100svh - 80px); overflow: hidden; }
+  .caja { display: grid; gap: var(--e-3); justify-items: start; padding-block: clamp(40px, 9vh, 96px) var(--e-4); }
+  .mar { position: relative; height: 330px; }
+  .mar img { position: absolute; left: 50%; bottom: 112px; margin-left: -140px; animation: flota 3s ease-in-out infinite alternate; }
+  .ola--clara { --alto: 190; --vuelta: 34s; }
+  .ola--teal { --alto: 156; --vuelta: 26s; }
+  .ola--noche { --alto: 78; --vuelta: 40s; }
+</style>

@@ -1,0 +1,55 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--blanco);
+  color: var(--marino);
+  font: 400 var(--t-texto)/1.55 var(--letra);
+}
+h1, h2, h3, p, ol, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: var(--t-portada); line-height: 1.06; }
+h2 { font-size: var(--t-titulo); line-height: 1.1; }
+h3 { font-size: var(--t-subtitulo); line-height: 1.15; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 4px; }
+[id] { scroll-margin-top: 96px; }
+
+.caja { width: min(100% - 2 * var(--margen), var(--ancho)); margin-inline: auto; }
+.bajada { font-size: var(--t-bajada); line-height: 1.45; }
+.oculto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.saltar {
+  position: absolute; left: var(--e-2); top: -80px; z-index: 20;
+  padding: 14px 20px; border-radius: var(--r-boton);
+  background: var(--marino); color: var(--blanco); font-weight: 700;
+}
+.saltar:focus { top: var(--e-2); }
+
+/* Olas: el dibujo se repite cada 480 unidades y avanza justo una vuelta. --u es el tamaño de una unidad. */
+.ola {
+  position: absolute; bottom: 0; left: calc(var(--u) * -480); right: 0;
+  height: calc(var(--u) * var(--alto));
+  background: repeat-x left top / calc(var(--u) * 480) auto;
+  animation: ola var(--vuelta) linear infinite;
+}
+.ola--clara { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 240'%3E%3Cpath d='M0 22C80 2 160 2 240 22S400 42 480 22V240H0Z' fill='%23148389'/%3E%3C/svg%3E"); }
+.ola--teal { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 240'%3E%3Cpath d='M0 22C80 42 160 42 240 22S400 2 480 22V240H0Z' fill='%230A5C61'/%3E%3C/svg%3E"); }
+.ola--noche { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 240'%3E%3Cpath d='M0 26C80 0 160 0 240 26S400 52 480 26V240H0Z' fill='%230A1A38'/%3E%3C/svg%3E"); }
+@keyframes ola { to { transform: translateX(calc(var(--u) * 480)); } }
+@keyframes flota {
+  from { transform: translateY(0) rotate(-0.8deg); }
+  to { transform: translateY(calc(var(--u) * 9)) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
