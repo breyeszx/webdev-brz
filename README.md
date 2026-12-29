@@ -2,12 +2,14 @@
 
 Sitio de Braulio Reyes para cotizar páginas, tiendas y apps web. Una sola página estática hecha con [Astro](https://astro.build), sin base de datos ni cookies.
 
-## Antes de publicar
+## Publicar en Vercel
 
-Completa `src/config.ts`:
+Importa el repositorio. Vercel reconoce Astro y no hay que configurar nada más. Mientras no haya dominio propio, el sitio usa la dirección del proyecto en Vercel para la imagen al compartir.
 
-- `whatsapp` o `correo`: sin al menos uno, el formulario no puede enviar.
-- `url`: el dominio final. Activa la dirección canónica y la imagen para compartir.
+En `src/config.ts` puedes cambiar:
+
+- `whatsapp` y `correo`: sin al menos uno, el formulario no puede enviar.
+- `url`: el dominio propio, cuando lo tengas.
 
 ## Trabajar en el sitio
 

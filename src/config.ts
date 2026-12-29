@@ -5,7 +5,7 @@ export const sitio = {
   titulo: 'brzdev: páginas, tiendas y apps web, por Braulio Reyes',
   descripcion:
     'Diseño y desarrollo páginas, tiendas en línea y apps web para tu negocio. Me cuentas qué necesitas y te mando una propuesta.',
-  /** Dominio final, por ejemplo 'https://midominio.cl'. Sin esto no se arma la imagen para compartir. */
+  /** Dominio propio, por ejemplo 'https://midominio.cl'. Vacío, en Vercel usa la dirección del proyecto. */
   url: '',
 };
 
@@ -15,6 +15,6 @@ export const sitio = {
  */
 export const contacto = {
   /** Solo números, con código de país. Ejemplo: '56912345678' */
-  whatsapp: '',
+  whatsapp: '56941669543',
   correo: '',
 };
